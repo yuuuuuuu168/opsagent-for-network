@@ -1,0 +1,16 @@
+# Kubernetes 側の障害: Service の targetPort を Pod が待ち受けていないポートにする。
+# Lattice のターゲットが unhealthy になり、呼び出しは 5xx になる想定。
+# 入れる:   kubectl apply -f k8s/faults/service-wrong-targetport.yaml
+# 戻す:     kubectl apply -f k8s/app.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: default
+spec:
+  selector:
+    app: backend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

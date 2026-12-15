@@ -1,0 +1,12 @@
+# Gateway 名は Terraform で作ったサービスネットワーク名（service_network_name）と同じにする
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: opsagent-sn
+  namespace: default
+spec:
+  gatewayClassName: amazon-vpc-lattice
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
