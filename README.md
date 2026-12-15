@@ -10,7 +10,7 @@ AWS Ops Agent for networking（プレビュー）の機能検証用の環境で�
 
 ## 共通の前提
 
-- リージョンは既定で `us-east-1`。Ops Agent for networking の対応リージョンに合わせて `region` 変数で変更できます。
+- リージョンは既定で東京（`ap-northeast-1`）。Ops Agent for networking の対応リージョンに合わせて `region` 変数で変更できます。
 - AWS Ops Agent の Agent Space 作成と Networking specialist の追加はコンソールで行います。
 - 障害名はリソースのタグに入れていません。切り替えのたびに全リソースのタグが変わると、Ops Agent から見た「直近の変更」に本来の原因以外が混ざるためです。
 - 検証が終わったら Agent Space の Evaluation（定期実行）を止め、環境を削除してください。
