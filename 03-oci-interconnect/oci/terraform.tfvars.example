@@ -1,0 +1,6 @@
+# terraform.tfvars にコピーして値を入れる（terraform.tfvars は .gitignore 済み）
+tenancy_ocid     = "ocid1.tenancy.oc1..xxxxxxxx"
+compartment_ocid = "ocid1.compartment.oc1..xxxxxxxx"
+
+# config_file_profile = "DEFAULT"
+# ssh_public_key      = "ssh-ed25519 AAAA..."
