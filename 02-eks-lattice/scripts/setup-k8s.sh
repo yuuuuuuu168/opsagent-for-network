@@ -6,8 +6,8 @@ set -euo pipefail
 # バージョンは導入前に公式リリースを確認して必要なら上書きする
 #   https://github.com/aws/aws-application-networking-k8s/releases
 #   https://github.com/kubernetes-sigs/gateway-api/releases
-CHART_VERSION="${CHART_VERSION:-v1.1.6}"
-GATEWAY_API_VERSION="${GATEWAY_API_VERSION:-v1.2.1}"
+CHART_VERSION="${CHART_VERSION:-v2.5.0}"
+GATEWAY_API_VERSION="${GATEWAY_API_VERSION:-v1.5.1}"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 INFRA_DIR="${SCRIPT_DIR}/../infra"

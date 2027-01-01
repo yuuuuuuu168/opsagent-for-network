@@ -15,6 +15,9 @@ override.tf.json
 terraform.rc
 # プロバイダーのバージョンを固定したい場合は .terraform.lock.hcl はコミットする
 
+# tf.sh の実行ログ（アカウントIDなどが含まれる）
+history/
+
 # OS / editor
 .DS_Store
 .idea/

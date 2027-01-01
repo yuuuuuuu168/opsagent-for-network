@@ -42,6 +42,9 @@ data "aws_iam_policy_document" "controller" {
       "firehose:TagDeliveryStream",
       "s3:GetBucketPolicy",
       "s3:PutBucketPolicy",
+      "tag:TagResources",
+      "tag:UntagResources",
+      "acm:ListCertificates",
     ]
     resources = ["*"]
   }
