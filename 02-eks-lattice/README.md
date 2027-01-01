@@ -66,7 +66,7 @@ terraform -chdir=infra apply -var fault=none     # 戻す
 
 ## メモ
 
-- `scripts/setup-k8s.sh` のコントローラーと Gateway API CRD のバージョンは仮の値です。実行前に公式リリースを確認し、`CHART_VERSION=... GATEWAY_API_VERSION=... ./scripts/setup-k8s.sh` のように上書きしてください。
+- 2027-01-01 に EKS 1.36、コントローラー v2.5.0、Gateway API v1.5.1 の組み合わせで動作を確認しています。コントローラー v2.1 以降は Gateway API v1.5 以上が必要です。別のバージョンを使うときは `CHART_VERSION=... GATEWAY_API_VERSION=... ./scripts/setup-k8s.sh` のように上書きしてください。
 - コントローラー用 IAM ポリシー（`infra/controller-iam.tf`）は公式ドキュメントの推奨インラインポリシーを元にしています。こちらも導入前に最新の内容と見比べてください。
 - Gateway 名（`k8s/gateway.yaml`）と `service_network_name` は同じ名前にしておく必要があります。変えるときは両方そろえてください。
 - `terraform destroy` を直接実行すると、コントローラーが作った Lattice サービスが残ってサービスネットワークの削除に失敗します。片付けは `scripts/destroy.sh` を使ってください。

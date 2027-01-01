@@ -30,7 +30,7 @@ variable "consumer_vpc_cidr" {
 variable "kubernetes_version" {
   description = "EKS の Kubernetes バージョン。作成時点で標準サポート中のものを指定する"
   type        = string
-  default     = "1.34"
+  default     = "1.36"
 }
 
 variable "node_instance_type" {
