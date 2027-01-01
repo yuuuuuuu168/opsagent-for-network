@@ -7,6 +7,20 @@ locals {
   )
 }
 
+# fault = endpoint_policy_deny のときは全アクションを拒否する。
+# それ以外では全許可を明示する（policy に null を渡すと、前の Deny が残る可能性があるため）
+data "aws_iam_policy_document" "endpoint" {
+  statement {
+    effect    = var.fault == "endpoint_policy_deny" ? "Deny" : "Allow"
+    actions   = ["*"]
+    resources = ["*"]
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+  }
+}
+
 resource "aws_security_group" "endpoint" {
   name        = "${var.name_prefix}-endpoint-sg"
   description = "SG for SSM interface endpoints"
@@ -35,6 +49,7 @@ resource "aws_vpc_endpoint" "ssm" {
   subnet_ids          = [aws_subnet.endpoint.id]
   security_group_ids  = [aws_security_group.endpoint.id]
   private_dns_enabled = var.fault != "endpoint_private_dns_disabled"
+  policy              = data.aws_iam_policy_document.endpoint.json
 
   tags = { Name = "${var.name_prefix}-${each.key}" }
 }

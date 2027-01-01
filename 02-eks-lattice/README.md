@@ -38,6 +38,9 @@ EKS 上のバックエンドを AWS Gateway API Controller で VPC Lattice の�
 | マニフェスト | 何が起きるか |
 |---|---|
 | `k8s/faults/service-wrong-targetport.yaml` | Service の targetPort を 8080 にする（Pod は 80 で待ち受け） |
+| `k8s/faults/backend-zero-replicas.yaml` | backend Deployment の replicas を 0 にする（ネットワークの設定は正常なまま、Pod がいなくなる） |
+
+入れるときは `kubectl apply -f <マニフェスト>`、戻すときは `kubectl apply -f k8s/app.yaml` を実行します。
 
 Kubernetes 側の障害は Ops Agent から見えるのが AWS のリソースの状態（ターゲットのヘルス）だけになるはずなので、どこまで踏み込めるかの境界を見るケースです。
 
@@ -66,6 +69,7 @@ terraform -chdir=infra apply -var fault=none     # 戻す
 
 ## メモ
 
+- 障害を戻したときは、ターゲットが `HEALTHY` になり、クラスター内と利用側 VPC の両方から 200 が返ることを確認してから次の障害を入れてください。
 - 2027-01-01 に EKS 1.36、コントローラー v2.5.0、Gateway API v1.5.1 の組み合わせで動作を確認しています。コントローラー v2.1 以降は Gateway API v1.5 以上が必要です。別のバージョンを使うときは `CHART_VERSION=... GATEWAY_API_VERSION=... ./scripts/setup-k8s.sh` のように上書きしてください。
 - コントローラー用 IAM ポリシー（`infra/controller-iam.tf`）は公式ドキュメントの推奨インラインポリシーを元にしています。こちらも導入前に最新の内容と見比べてください。
 - Gateway 名（`k8s/gateway.yaml`）と `service_network_name` は同じ名前にしておく必要があります。変えるときは両方そろえてください。
