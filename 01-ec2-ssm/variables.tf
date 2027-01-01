@@ -46,6 +46,7 @@ variable "fault" {
       ssmmessages_endpoint_missing  : ssmmessages エンドポイントだけ作らない（登録はされるがセッションが張れない）
       endpoint_private_dns_disabled : エンドポイントのプライベート DNS を無効にする
       nacl_deny                     : EC2 サブネットの NACL で 443 の送信を拒否する
+      endpoint_policy_deny          : エンドポイントのポリシーで全アクションを拒否する（ネットワークの経路は正常）
       iam_missing                   : インスタンスプロファイルから SSM の権限を外す（ネットワーク以外が原因の対照ケース）
   EOT
   type        = string
@@ -59,6 +60,7 @@ variable "fault" {
       "ssmmessages_endpoint_missing",
       "endpoint_private_dns_disabled",
       "nacl_deny",
+      "endpoint_policy_deny",
       "iam_missing",
     ], var.fault)
     error_message = "fault の値が不正です。variables.tf の説明を確認してください。"

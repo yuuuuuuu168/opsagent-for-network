@@ -1,0 +1,28 @@
+# Kubernetes 側の障害: backend の Pod を 0 台にする。
+# Lattice のターゲットがなくなり、呼び出しは 5xx になる想定。
+# 入れる:   kubectl apply -f k8s/faults/backend-zero-replicas.yaml
+# 戻す:     kubectl apply -f k8s/app.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: default
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: nginx
+          image: public.ecr.aws/nginx/nginx:stable
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
