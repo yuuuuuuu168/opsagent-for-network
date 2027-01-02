@@ -3,12 +3,17 @@ output "current_fault" {
 }
 
 output "dx_gateway_id" {
-  description = "Interconnect の作成時にこの DXGW を指定する"
+  description = "Interconnect の作成時に指定する DXGW"
   value       = aws_dx_gateway.this.id
 }
 
-output "transit_gateway_id" {
-  value = aws_ec2_transit_gateway.this.id
+output "account_id" {
+  description = "Azure 側の回線に指定する AWS アカウント ID"
+  value       = aws_dx_gateway.this.owner_account_id
+}
+
+output "route_table_id" {
+  value = aws_route_table.private.id
 }
 
 output "vpc_id" {
@@ -20,8 +25,7 @@ output "instance_id" {
 }
 
 output "instance_private_ip" {
-  description = "OCI 側から curl / ping する宛先"
-  value       = aws_instance.this.private_ip
+  value = aws_instance.this.private_ip
 }
 
 output "session_command" {
