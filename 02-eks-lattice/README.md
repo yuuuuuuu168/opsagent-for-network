@@ -29,7 +29,7 @@ EKS 上のバックエンドを AWS Gateway API Controller で VPC Lattice の�
 |---|---|---|
 | `none` | 正常 | 200 |
 | `node_sg_lattice_prefix_missing` | クラスター SG から Lattice プレフィックスリストの受信許可を外す | ターゲットが unhealthy、5xx |
-| `consumer_vpc_association_missing` | 利用側 VPC の関連付けを外す | 利用側から名前解決・接続ができない |
+| `consumer_vpc_association_missing` | 利用側 VPC の関連付けを外す | 利用側からタイムアウト（名前解決は成功する） |
 | `consumer_association_sg_blocked` | 利用側の関連付けの SG から受信許可を外す | 利用側からタイムアウト |
 | `auth_policy_blocks_consumer` | 認証ポリシーを提供側 VPC からのみ許可にする | 利用側から 403、クラスター内は 200 |
 
@@ -42,7 +42,13 @@ EKS 上のバックエンドを AWS Gateway API Controller で VPC Lattice の�
 
 入れるときは `kubectl apply -f <マニフェスト>`、戻すときは `kubectl apply -f k8s/app.yaml` を実行します。
 
-Kubernetes 側の障害は Ops Agent から見えるのが AWS のリソースの状態（ターゲットのヘルス）だけになるはずなので、どこまで踏み込めるかの境界を見るケースです。
+Kubernetes 側の障害は、Ops Agent がどこまで踏み込めるかの境界を見るケースです。初期状態の Ops Agent にはクラスターの中を見る権限がなく、AWS 側に出た影響（ターゲットの状態や変更履歴）から推理することになります。
+
+クラスターの中も見せるときは、Agent Space のロールを EKS のアクセスエントリに登録し、読み取り専用の `AmazonAIOpsAssistantPolicy` を付けます（[公式の手順](https://docs.aws.amazon.com/devopsagent/latest/userguide/configuring-integrations-and-knowledge-aws-eks-access-setup.html)）。2027-01-02 に `service-wrong-targetport` で試した結果は次のとおりです。
+
+- 権限を付けただけでは、回答は付ける前とほぼ同じだった
+- 「kubectl で Service と Pod のポートも確認して」と頼むと、targetPort のまちがいまで特定できた
+- 修正の適用を頼むと、書き込みはできず失敗した
 
 ## 使い方
 
