@@ -22,3 +22,9 @@ history/
 .DS_Store
 .idea/
 .vscode/
+
+# 検証中の学び・気づきメモ（手元だけに残す）
+NOTES.md
+
+# スクリーンショット（アカウントIDなどが写るため手元だけに残す）
+images/
